@@ -1,10 +1,67 @@
-:root{--bg:#06121F;--panel:#0C1E31;--ink:#E6F1FA;--mut:#8AA4BD;--accent:#4FC3F7;--line:#1E3A55}
-@media (prefers-color-scheme:light){:root{--bg:#EEF3F8;--panel:#FFFFFF;--ink:#0B1E33;--mut:#56687B;--accent:#0277BD;--line:#D0DBE6}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
-main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:8px}header img{width:56px;height:56px;border-radius:13px}
-h1{font-size:26px;margin:0}h2{font-size:19px;margin:28px 0 6px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
-.mut{color:var(--mut);font-size:14px}a{color:var(--accent)}nav a{margin-inline-end:16px}
-[dir=rtl]{font-family:-apple-system,"Geeza Pro","Segoe UI",Tahoma,sans-serif}
+/* Samaa — site style: night-blue and gold (dark), ivory and gold (light) */
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;600&family=Cormorant+Garamond:wght@500;700&display=swap");
+
+:root{
+  --bg:#050d1a;--bg2:#0b1e36;--panel:rgba(16,36,64,.62);--ink:#eef3f9;--mut:#93a9c2;
+  --gold:#e0b44c;--gold2:#a8781c;--accent:#4fc3f7;--line:rgba(224,180,76,.22);
+}
+@media (prefers-color-scheme:light){
+  :root{--bg:#fffdf8;--bg2:#f3ebdc;--panel:rgba(255,255,255,.8);--ink:#0b1e33;--mut:#5d6f82;--gold:#a8781c;--gold2:#7d5810;--accent:#0277bd;--line:rgba(168,120,28,.25)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body{margin:0;color:var(--ink);background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%) fixed;
+  font:17px/1.8 "Readex Pro",-apple-system,"Geeza Pro","Segoe UI",Tahoma,sans-serif;min-height:100vh}
+[lang=en],[dir=ltr]{font-family:"Readex Pro",-apple-system,"Segoe UI",sans-serif}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+main{max-width:860px;margin:0 auto;padding:28px 22px 80px}
+
+/* header and nav */
+header{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+header img{width:62px;height:62px;border-radius:15px;box-shadow:0 6px 24px rgba(224,180,76,.25)}
+h1{font:700 30px/1.3 "Amiri",serif;margin:0;color:var(--ink)}
+[lang=en] h1,[dir=ltr] h1{font-family:"Cormorant Garamond",serif;font-size:34px}
+h2{font:700 24px/1.4 "Amiri",serif;margin:34px 0 8px;color:var(--gold)}
+[dir=ltr] h2{font-family:"Cormorant Garamond",serif;font-size:26px}
+.mut{color:var(--mut);font-size:15px}
+a{color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+a:hover{border-color:var(--gold)}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+nav a{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:var(--panel);backdrop-filter:blur(6px)}
+nav a:hover{border-color:var(--gold)}
+
+/* cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:18px 0;
+  backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.18);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
 ul{padding-inline-start:22px}
+hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:44px 0}
+
+/* hero (home page) */
+.hero{text-align:center;padding:40px 0 18px}
+.hero .mark{width:min(230px,55vw);filter:drop-shadow(0 0 28px rgba(224,180,76,.35));animation:float 7s ease-in-out infinite}
+.hero h1{font-size:clamp(40px,8vw,64px);margin:14px 0 0;
+  background:linear-gradient(100deg,var(--gold2) 10%,#f6dc95 35%,var(--gold) 55%,var(--gold2) 90%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.hero .tag{font-size:clamp(17px,3.2vw,21px);color:var(--ink);margin:6px 0 0}
+.hero .tag-en{font:500 20px/1.5 "Cormorant Garamond",serif;color:var(--mut);letter-spacing:.06em;margin:4px 0 0}
+.badge{display:inline-block;margin-top:18px;padding:7px 16px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);font-size:14px;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:26px 0}
+.feat{margin:0}
+.feat .ic{font-size:26px;line-height:1}
+.feat h3{margin:8px 0 4px;font:700 19px/1.4 "Amiri",serif;color:var(--ink)}
+[dir=ltr] .feat h3{font-family:"Cormorant Garamond",serif;font-size:21px}
+.feat p{margin:0;color:var(--mut);font-size:15px}
+.cta{text-align:center}
+.btn{display:inline-flex;align-items:center;gap:8px;margin:6px;padding:11px 20px;border-radius:12px;border:1px solid var(--gold);
+  background:linear-gradient(180deg,rgba(224,180,76,.18),rgba(224,180,76,.06));color:var(--ink);font-weight:600}
+.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:50px}
+
+/* motion */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shine{to{background-position:-250% 0}}
+@media (prefers-reduced-motion:reduce){.hero .mark,.hero h1{animation:none}.reveal{opacity:1;transform:none;transition:none}}
