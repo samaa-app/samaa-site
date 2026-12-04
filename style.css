@@ -121,6 +121,12 @@ h3{font:700 22px/1.4 "Amiri",serif;margin:0 0 6px}
 hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:60px 0}
 footer{text-align:center;color:var(--dim);font-size:13px;padding:40px 20px 50px}
 footer a{color:var(--mut)}
+.flinks{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;margin-bottom:10px}
+.flinks a:hover{color:var(--gold)}
+.copy{color:var(--dim);letter-spacing:.04em}
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.grid.g4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.grid.g4{grid-template-columns:1fr}}
 
 /* simple pages (support, privacy) */
 .page{max-width:860px;margin:0 auto;padding:96px 22px 60px}
