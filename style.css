@@ -34,6 +34,9 @@ img{max-width:100%;display:block}
 .hero h1{margin:10px 0 0;font:700 clamp(54px,11vw,104px)/1.05 "Amiri",serif;
   background:linear-gradient(100deg,var(--gold2) 10%,var(--gold3) 35%,var(--gold) 55%,var(--gold2) 90%);background-size:250% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+.logo-live{position:relative;aspect-ratio:840/924;margin:0 auto}
+.logo-live img{width:100%;height:100%}
+.logo-live canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .tag{font-size:clamp(19px,3.4vw,26px);margin:18px 0 0;font-weight:500}
 .hero .tag-en{font:500 clamp(18px,2.8vw,23px)/1.4 "Cormorant Garamond",serif;color:var(--mut);letter-spacing:.07em;margin:6px 0 0}
 .badge{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);color:var(--gold);font-size:14px;background:rgba(224,180,76,.06)}
