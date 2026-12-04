@@ -160,3 +160,12 @@ footer a{color:var(--mut)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}.stage .win{transform:none}
 }
+
+/* navigation: real screenshot with a PRO badge, tools in one column beside it */
+.nav-wrap{grid-template-columns:1.3fr 1fr}
+.nav-wrap .tools{grid-template-columns:1fr;gap:8px}
+.nav-wrap .tool{padding:11px 16px}
+.pro-shot{position:relative}
+.pro{position:absolute;top:-12px;inset-inline-end:18px;padding:5px 14px;border-radius:999px;font:700 13px/1 "Readex Pro",sans-serif;letter-spacing:.14em;
+  color:#1a1205;background:linear-gradient(180deg,var(--gold3),var(--gold));box-shadow:0 6px 20px rgba(224,180,76,.35)}
+@media (max-width:860px){.nav-wrap{grid-template-columns:1fr}}
