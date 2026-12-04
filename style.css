@@ -100,6 +100,9 @@ h3{font:700 22px/1.4 "Amiri",serif;margin:0 0 6px}
 .tool:hover{border-color:var(--line);transform:translateY(-3px);background:var(--panel2)}
 .tool b{display:block;font:700 18px/1.4 "Amiri",serif;color:var(--ink)}
 .tool span{color:var(--mut);font-size:14px}
+[dir=ltr] .tool b{font-family:"Cormorant Garamond",serif;font-size:20px}
+.top nav a.lang{color:var(--gold);border:1px solid var(--line)}
+.note{max-width:640px;margin:26px auto 0;font-size:13px;color:var(--dim)}
 
 /* trust band */
 .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
