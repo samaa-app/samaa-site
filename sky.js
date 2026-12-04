@@ -63,6 +63,13 @@
   }
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
+  // language choice: remember it, and send Arabic-language browsers to /ar/ on their first visit
+  try {
+    document.querySelectorAll("a.lang").forEach(function (a) { a.addEventListener("click", function () { localStorage.setItem("samaa-lang", a.dataset.lang); }); });
+    var saved = localStorage.getItem("samaa-lang"), here = document.documentElement.lang;
+    if (!saved && here === "en" && location.pathname === "/" && /^ar\b/i.test(navigator.language || "")) location.replace("/ar/");
+  } catch (e) {}
+
   // reveal on scroll
   var els = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !still) {
