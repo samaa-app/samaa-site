@@ -51,6 +51,43 @@
   }
   addEventListener("resize", size); size(); requestAnimationFrame(frame);
 
+
+  // the living logo: the satellite runs once round its orbit, then rests at home and sends a beam and a ring of light
+  // (same orbit and timing as the broadcast logo in the app; artwork space 840 x 924)
+  var LG = { cx: 418.29, cy: 273.6, ra: 245.92 / 2, rb: 640.79 / 2, th: 63.085 * Math.PI / 180, home: 4.366, period: 10, lap: 5.5 };
+  function lpt(t) { return [LG.cx + LG.ra * Math.cos(t) * Math.cos(LG.th) - LG.rb * Math.sin(t) * Math.sin(LG.th),
+                            LG.cy + LG.ra * Math.cos(t) * Math.sin(LG.th) + LG.rb * Math.sin(t) * Math.cos(LG.th)]; }
+  document.querySelectorAll(".logo-live").forEach(function (box) {
+    var cv = box.querySelector("canvas"), x = cv.getContext("2d"), t0 = performance.now() - 4000;
+    function fit() { var r = box.getBoundingClientRect(); cv.width = r.width * dpr; cv.height = r.height * dpr; }
+    function circle(px, py, r) { x.beginPath(); x.arc(px, py, r, 0, 6.283); }
+    function draw(now) {
+      var k = cv.width / 840, ph = ((now - t0) / 1000) % LG.period, moving = ph < LG.lap;
+      var e = Math.min(1, ph / LG.lap); e = e * e * (3 - 2 * e);
+      var t = still ? LG.home : LG.home - 2 * Math.PI * e, p = lpt(t), px = p[0] * k, py = p[1] * k;
+      x.clearRect(0, 0, cv.width, cv.height);
+      if (moving && !still) for (var i = 1; i <= 14; i++) {
+        var q = lpt(t + i * 0.045); circle(q[0] * k, q[1] * k, (11 - i * 0.6) * k);
+        x.fillStyle = "rgba(246,220,149," + (0.4 * (1 - i / 15)) + ")"; x.fill();
+      }
+      if (!moving && !still) {
+        var f = (ph - LG.lap) / (LG.period - LG.lap), dx = px - LG.cx * k, dy = py - LG.cy * k, l = Math.max(1, Math.hypot(dx, dy));
+        dx /= l; dy /= l;
+        var beam = Math.min(1, f * 4), fade = Math.max(0, 1 - f * 1.6), ex = px + dx * 150 * k * beam, ey = py + dy * 150 * k * beam;
+        var g2 = x.createLinearGradient(px, py, ex, ey); g2.addColorStop(0, "rgba(246,220,149," + 0.9 * fade + ")"); g2.addColorStop(1, "rgba(246,220,149,0)");
+        x.strokeStyle = g2; x.lineWidth = 9 * k; x.lineCap = "round"; x.beginPath(); x.moveTo(px, py); x.lineTo(ex, ey); x.stroke();
+        circle(px, py, (46 + 90 * f) * k); x.strokeStyle = "rgba(224,180,76," + 0.6 * fade + ")"; x.lineWidth = 4 * k; x.stroke();
+      }
+      var hr = 70 * k, hg = x.createRadialGradient(px, py, 0, px, py, hr);
+      hg.addColorStop(0, "rgba(246,220,149,.5)"); hg.addColorStop(1, "rgba(246,220,149,0)");
+      x.fillStyle = hg; circle(px, py, hr); x.fill();
+      x.fillStyle = "rgba(224,180,76,.55)"; circle(px, py, 46 * k); x.fill();
+      x.fillStyle = "#fff4d6"; circle(px, py, 17 * k); x.fill();
+      if (!still) requestAnimationFrame(draw);
+    }
+    addEventListener("resize", fit); fit(); requestAnimationFrame(draw);
+  });
+
   // top bar and hero tilt
   var top = document.querySelector(".top"), stage = document.querySelector(".stage .win");
   function onScroll() {
