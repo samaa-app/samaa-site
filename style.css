@@ -203,3 +203,12 @@ footer a{color:var(--mut)}
 .dev .scr img+img{position:absolute;top:0;left:0}
 .dev .scr img.on{opacity:1}
 .dev figcaption{min-height:1.4em;transition:opacity .4s}
+
+/* beta install guide */
+.steps{list-style:none;padding:0;margin:28px 0;display:grid;gap:16px}
+.steps li{display:flex;gap:18px;align-items:flex-start;background:rgba(14,32,58,.62);border:1px solid rgba(224,180,76,.28);border-radius:18px;padding:20px 22px}
+.steps .n{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#1a1206;background:linear-gradient(135deg,#f6dc95,#e0b44c)}
+.steps h3{margin:2px 0 6px;font-size:19px}
+.steps p{margin:0 0 12px;color:var(--mut)}
+.steps .btn{display:inline-flex}
+.card.warn{border-color:rgba(255,110,90,.5)}
