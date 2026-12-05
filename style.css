@@ -214,3 +214,6 @@ footer a{color:var(--mut)}
 .card.warn{border-color:rgba(255,110,90,.5)}
 .steps p.sub{margin:0 0 6px;color:var(--ink,#e6f1fa);font-weight:600}
 .steps p.sub+p:not(.sub){margin-top:10px}
+.card.safe{border-color:rgba(46,204,113,.55);background:linear-gradient(180deg,rgba(46,204,113,.10),rgba(14,32,58,.55))}
+.card.safe p{margin:0 0 8px}
+.card.safe p:last-child{margin:0}
