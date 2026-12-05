@@ -5,7 +5,7 @@
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var c = document.createElement("canvas"); c.id = "sky"; document.body.prepend(c);
   var g = c.getContext("2d"), W, H, dpr = Math.min(2, window.devicePixelRatio || 1);
-  var stars = [], shoot = null, sat = null, t0 = performance.now();
+  var stars = [], shoot = [], sat = [], t0 = performance.now();
 
   // the sky follows the visitor's own clock: night, dawn, day, sunset, then night again.
   // Try any hour with ?hour=6.5 in the address.
@@ -57,23 +57,23 @@
       g.beginPath(); g.arc(x, y, s.r, 0, 6.283); g.fill();
       if (s.r > 1.45) { g.fillStyle = "rgba(" + s.c + "," + a * .12 + ")"; g.beginPath(); g.arc(x, y, s.r * 4, 0, 6.283); g.fill(); }
     }
-    // shooting star now and then
-    if (!shoot && starVis > .4 && Math.random() < .0035) shoot = { x: Math.random() * W * .8 + W * .1, y: Math.random() * H * .4, vx: -(6 + Math.random() * 4), vy: 3 + Math.random() * 2, life: 0 };
-    if (shoot) {
-      shoot.life++; shoot.x += shoot.vx; shoot.y += shoot.vy;
-      var gr = g.createLinearGradient(shoot.x, shoot.y, shoot.x - shoot.vx * 14, shoot.y - shoot.vy * 14);
-      var al = Math.max(0, 1 - shoot.life / 55);
+    // shooting stars now and then (up to 3 at once)
+    if (shoot.length < 3 && starVis > .4 && Math.random() < .009) shoot.push({ x: Math.random() * W * .8 + W * .1, y: Math.random() * H * .45, vx: -(6 + Math.random() * 4) * (Math.random() < .3 ? -1 : 1), vy: 3 + Math.random() * 2, life: 0, len: 10 + Math.random() * 8 });
+    for (var i = shoot.length - 1; i >= 0; i--) {
+      var m = shoot[i]; m.life++; m.x += m.vx; m.y += m.vy;
+      var gr = g.createLinearGradient(m.x, m.y, m.x - m.vx * m.len, m.y - m.vy * m.len);
+      var al = Math.max(0, 1 - m.life / 55);
       gr.addColorStop(0, "rgba(255,240,200," + al + ")"); gr.addColorStop(1, "rgba(255,240,200,0)");
-      g.strokeStyle = gr; g.lineWidth = 1.6; g.beginPath(); g.moveTo(shoot.x, shoot.y); g.lineTo(shoot.x - shoot.vx * 14, shoot.y - shoot.vy * 14); g.stroke();
-      if (shoot.life > 55) shoot = null;
+      g.strokeStyle = gr; g.lineWidth = 1.6; g.beginPath(); g.moveTo(m.x, m.y); g.lineTo(m.x - m.vx * m.len, m.y - m.vy * m.len); g.stroke();
+      if (m.life > 55) shoot.splice(i, 1);
     }
-    // a satellite crossing slowly
-    if (!sat && Math.random() < .003) sat = { x: W + 20, y: Math.random() * H * .5 + 30, vx: -(.5 + Math.random() * .4), vy: (Math.random() - .5) * .18 };
-    if (sat) {
-      sat.x += sat.vx; sat.y += sat.vy;
-      var blink = (Math.sin(t * 6) > .6) ? 1 : .55;
-      g.fillStyle = "rgba(224,180,76," + blink * Math.max(.25, starVis) + ")"; g.beginPath(); g.arc(sat.x, sat.y, 1.7, 0, 6.283); g.fill();
-      if (sat.x < -20) sat = null;
+    // satellites crossing slowly (up to 3, both directions)
+    if (sat.length < 3 && Math.random() < .005) { var dir = Math.random() < .5 ? -1 : 1; sat.push({ x: dir < 0 ? W + 20 : -20, y: Math.random() * H * .55 + 30, vx: dir * (.45 + Math.random() * .5), vy: (Math.random() - .5) * .2, ph: Math.random() * 6 }); }
+    for (var j = sat.length - 1; j >= 0; j--) {
+      var o = sat[j]; o.x += o.vx; o.y += o.vy;
+      var blink = (Math.sin(t * 6 + o.ph) > .6) ? 1 : .55;
+      g.fillStyle = "rgba(224,180,76," + blink * Math.max(.25, starVis) + ")"; g.beginPath(); g.arc(o.x, o.y, 1.7, 0, 6.283); g.fill();
+      if (o.x < -30 || o.x > W + 30) sat.splice(j, 1);
     }
     if (!still) requestAnimationFrame(frame);
   }
