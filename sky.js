@@ -7,6 +7,34 @@
   var g = c.getContext("2d"), W, H, dpr = Math.min(2, window.devicePixelRatio || 1);
   var stars = [], shoot = null, sat = null, t0 = performance.now();
 
+  // the sky follows the visitor's own clock: night, dawn, day, sunset, then night again.
+  // Try any hour with ?hour=6.5 in the address.
+  var bg = document.createElement("div"); bg.id = "skybg"; document.body.prepend(bg);
+  var KEYS = [ // hour, top, middle, horizon, star visibility
+    [0,    "#040a15", "#0a1a31", "#0d2140", 1],
+    [4.6,  "#040a15", "#0a1a31", "#0d2140", 1],
+    [5.5,  "#16204a", "#43306a", "#b4606a", .55],
+    [6.5,  "#1f4383", "#4d67a6", "#c98b6c", .15],
+    [8,    "#0b3d73", "#185a96", "#2f7fb5", .04],
+    [16,   "#0b3d73", "#185a96", "#2f7fb5", .04],
+    [17.4, "#1a3a76", "#464a8a", "#bd7552", .1],
+    [18.4, "#1b1f4a", "#432b66", "#a44c6c", .45],
+    [19.5, "#0b1430", "#22264f", "#4a3566", .8],
+    [20.6, "#040a15", "#0a1a31", "#0d2140", 1],
+    [24,   "#040a15", "#0a1a31", "#0d2140", 1]];
+  var starVis = 1, forced = parseFloat((location.search.match(/[?&]hour=([\d.]+)/) || [])[1]);
+  function hx(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function mix(a, b, f) { a = hx(a); b = hx(b); return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * f); }).join(",") + ")"; }
+  function paint() {
+    var d = new Date(), h = isNaN(forced) ? d.getHours() + d.getMinutes() / 60 : forced % 24, i = 0;
+    while (KEYS[i + 1][0] <= h && i < KEYS.length - 2) i++;
+    var A = KEYS[i], B = KEYS[i + 1], f = (h - A[0]) / (B[0] - A[0]); f = f * f * (3 - 2 * f);
+    var r = document.documentElement.style;
+    r.setProperty("--s1", mix(A[1], B[1], f)); r.setProperty("--s2", mix(A[2], B[2], f)); r.setProperty("--s3", mix(A[3], B[3], f));
+    starVis = A[4] + (B[4] - A[4]) * f;
+  }
+  paint(); setInterval(paint, 60000);
+
   function size() {
     W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr;
     c.style.width = W + "px"; c.style.height = H + "px"; g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -23,14 +51,14 @@
     g.clearRect(0, 0, W, H);
     var drift = (t * 2.2) % W, py = scrollY * .04;
     for (var i = 0; i < stars.length; i++) {
-      var s = stars[i], a = .3 + .5 * (0.5 + 0.5 * Math.sin(s.p + t * s.s));
+      var s = stars[i], a = (.3 + .5 * (0.5 + 0.5 * Math.sin(s.p + t * s.s))) * starVis;
       var x = (s.x + drift * (s.r / 1.8)) % W, y = (s.y - py * s.r + H) % H;
       g.fillStyle = "rgba(" + s.c + "," + a + ")";
       g.beginPath(); g.arc(x, y, s.r, 0, 6.283); g.fill();
       if (s.r > 1.45) { g.fillStyle = "rgba(" + s.c + "," + a * .12 + ")"; g.beginPath(); g.arc(x, y, s.r * 4, 0, 6.283); g.fill(); }
     }
     // shooting star now and then
-    if (!shoot && Math.random() < .0035) shoot = { x: Math.random() * W * .8 + W * .1, y: Math.random() * H * .4, vx: -(6 + Math.random() * 4), vy: 3 + Math.random() * 2, life: 0 };
+    if (!shoot && starVis > .4 && Math.random() < .0035) shoot = { x: Math.random() * W * .8 + W * .1, y: Math.random() * H * .4, vx: -(6 + Math.random() * 4), vy: 3 + Math.random() * 2, life: 0 };
     if (shoot) {
       shoot.life++; shoot.x += shoot.vx; shoot.y += shoot.vy;
       var gr = g.createLinearGradient(shoot.x, shoot.y, shoot.x - shoot.vx * 14, shoot.y - shoot.vy * 14);
@@ -44,7 +72,7 @@
     if (sat) {
       sat.x += sat.vx; sat.y += sat.vy;
       var blink = (Math.sin(t * 6) > .6) ? 1 : .55;
-      g.fillStyle = "rgba(224,180,76," + blink + ")"; g.beginPath(); g.arc(sat.x, sat.y, 1.7, 0, 6.283); g.fill();
+      g.fillStyle = "rgba(224,180,76," + blink * Math.max(.25, starVis) + ")"; g.beginPath(); g.arc(sat.x, sat.y, 1.7, 0, 6.283); g.fill();
       if (sat.x < -20) sat = null;
     }
     if (!still) requestAnimationFrame(frame);
