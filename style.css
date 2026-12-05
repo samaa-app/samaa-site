@@ -185,3 +185,9 @@ footer a{color:var(--mut)}
 .dev.tablet{width:clamp(200px,27vw,330px)}.dev.tablet img{border-radius:clamp(12px,1.6vw,20px);border:clamp(5px,.8vw,9px) solid #111a2a}
 .dev.mac{width:clamp(280px,40vw,500px)}.dev.mac img{border-radius:10px 10px 4px 4px;border:clamp(5px,.7vw,8px) solid #111a2a;border-bottom-width:clamp(10px,1.4vw,16px)}
 .dev figcaption{color:var(--mut);font-size:13px;margin-top:12px}
+
+/* App Store-style device row */
+.avail{display:flex;justify-content:center;gap:clamp(18px,4vw,34px);margin:18px auto 0;color:#b4c4d6;font-size:15px;font-weight:600}
+.avail span{display:inline-flex;align-items:center;gap:8px}
+.avail svg{width:22px;height:22px;opacity:.85}
+.head .avail{margin-top:20px}
