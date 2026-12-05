@@ -3,24 +3,28 @@
 
 :root{
   --bg:#040a15;--bg2:#0a1a31;--panel:rgba(14,32,58,.62);--panel2:rgba(20,44,78,.55);
-  --ink:#eef3f9;--mut:#9db0c6;--dim:#6f8299;
+  --ink:#eef3f9;--mut:#b4c4d6;--dim:#6f8299;
   --gold:#e0b44c;--gold2:#a8781c;--gold3:#f6dc95;--line:rgba(224,180,76,.22);--line2:rgba(157,176,198,.14);
   --sky:#4fc3f7;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;color:var(--ink);background:radial-gradient(1200px 700px at 50% -10%,#123058 0%,transparent 60%),linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);
+html{scroll-behavior:smooth;background:var(--s1,var(--bg))}
+body{margin:0;color:var(--ink);background:transparent;
   font:17px/1.85 "Readex Pro",-apple-system,"Geeza Pro","Segoe UI",Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
 [lang=en],[dir=ltr]{font-family:"Readex Pro",-apple-system,"Segoe UI",sans-serif}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.hero p,.hero .tag-en,.hero h1+p,.lead,.feat h2,.eyebrow{text-shadow:0 1px 14px rgba(4,10,21,.55)}
+.badge{background:rgba(4,10,21,.38)!important}
+#skybg{position:fixed;inset:0;z-index:-2;pointer-events:none;transition:background 2s;
+  background:radial-gradient(140% 60% at 50% 110%,var(--s3,#0d2140) 0%,transparent 70%),linear-gradient(180deg,var(--s1,#040a15) 0%,var(--s2,#0a1a31) 62%,var(--s3,#0d2140) 100%)}
 a{color:var(--gold);text-decoration:none}
 img{max-width:100%;display:block}
 
 /* top bar */
 .top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:12px clamp(16px,4vw,40px);transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
-.top.solid{background:rgba(4,10,21,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line2)}
+.top.solid{background:rgba(4,10,21,.72);background:color-mix(in srgb,var(--s1,#040a15) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line2)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font:700 22px/1 "Amiri",serif}
 .brand img{width:34px;height:34px;border-radius:9px}
 .top nav{display:flex;gap:4px;flex-wrap:wrap}
