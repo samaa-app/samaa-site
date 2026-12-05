@@ -196,3 +196,10 @@ footer a{color:var(--mut)}
 .btn.beta{background:linear-gradient(135deg,#f6dc95,#e0b44c 55%,#b8862a);color:#1a1206;box-shadow:0 0 0 1px rgba(246,220,149,.5),0 10px 30px rgba(224,180,76,.35)}
 .btn.beta::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ecc71;margin-inline-end:8px;box-shadow:0 0 8px #2ecc71;vertical-align:middle}
 .beta-note{display:none}
+
+/* device slideshows */
+.dev .scr{position:relative}
+.dev .scr img{opacity:0;transition:opacity 1s ease}
+.dev .scr img+img{position:absolute;top:0;left:0}
+.dev .scr img.on{opacity:1}
+.dev figcaption{min-height:1.4em;transition:opacity .4s}
