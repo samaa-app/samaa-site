@@ -217,3 +217,5 @@ footer a{color:var(--mut)}
 .card.safe{border-color:rgba(46,204,113,.55);background:linear-gradient(180deg,rgba(46,204,113,.10),rgba(14,32,58,.55))}
 .card.safe p{margin:0 0 8px}
 .card.safe p:last-child{margin:0}
+.steps img.shot{display:block;width:100%;max-width:340px;height:auto;border-radius:16px;margin:4px 0 6px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.steps p.cap{font-size:14px;color:var(--mut);margin:0 0 14px}
