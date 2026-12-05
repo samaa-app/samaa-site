@@ -212,3 +212,5 @@ footer a{color:var(--mut)}
 .steps p{margin:0 0 12px;color:var(--mut)}
 .steps .btn{display:inline-flex}
 .card.warn{border-color:rgba(255,110,90,.5)}
+.steps p.sub{margin:0 0 6px;color:var(--ink,#e6f1fa);font-weight:600}
+.steps p.sub+p:not(.sub){margin-top:10px}
