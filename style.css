@@ -191,3 +191,8 @@ footer a{color:var(--mut)}
 .avail span{display:inline-flex;align-items:center;gap:8px}
 .avail svg{width:22px;height:22px;opacity:.85}
 .head .avail{margin-top:20px}
+
+/* TestFlight beta button */
+.btn.beta{background:linear-gradient(135deg,#f6dc95,#e0b44c 55%,#b8862a);color:#1a1206;box-shadow:0 0 0 1px rgba(246,220,149,.5),0 10px 30px rgba(224,180,76,.35)}
+.btn.beta::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ecc71;margin-inline-end:8px;box-shadow:0 0 8px #2ecc71;vertical-align:middle}
+.beta-note{display:none}
