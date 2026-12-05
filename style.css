@@ -176,3 +176,12 @@ footer a{color:var(--mut)}
 .swap{position:relative}
 .swap img.b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;animation:xfade 12s ease-in-out infinite}
 @keyframes xfade{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+
+/* devices row */
+.devices{display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,3vw,34px);margin-top:44px;flex-wrap:wrap}
+.dev{margin:0;text-align:center}
+.dev img{display:block;width:100%;height:auto;background:#0b1424;box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 1px rgba(224,180,76,.25)}
+.dev.phone{width:clamp(130px,17vw,210px)}.dev.phone img{border-radius:clamp(18px,2.6vw,30px);border:clamp(4px,.6vw,7px) solid #111a2a}
+.dev.tablet{width:clamp(200px,27vw,330px)}.dev.tablet img{border-radius:clamp(12px,1.6vw,20px);border:clamp(5px,.8vw,9px) solid #111a2a}
+.dev.mac{width:clamp(280px,40vw,500px)}.dev.mac img{border-radius:10px 10px 4px 4px;border:clamp(5px,.7vw,8px) solid #111a2a;border-bottom-width:clamp(10px,1.4vw,16px)}
+.dev figcaption{color:var(--mut);font-size:13px;margin-top:12px}
