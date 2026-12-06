@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tonight’s sky — what you can see from your city | Samaa</title>
+<meta name="description" content="Meteor showers, the Moon near the planets, supermoons and eclipses — worked out for your own city, with the best time to look.">
+<meta name="theme-color" content="#040a15">
+<meta property="og:title" content="What’s in the sky tonight"><meta property="og:description" content="Meteor showers, the Moon near the planets, supermoons and eclipses — worked out for your own city, with the best time to look."><meta property="og:image" content="https://samaasky.com/img/og.jpg">
+<link rel="alternate" hreflang="en" href="https://samaasky.com/tonight.html"><link rel="alternate" hreflang="ar" href="https://samaasky.com/ar/tonight.html">
+<link rel="stylesheet" href="/style.css?v=19"><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/tonight.css?v=1"></head>
+<body>
+<div class="top solid keep"><a class="brand" href="/"><img src="/logo.svg" alt="">Samaa</a><nav><a href="/">Home</a><a href="/support.html">Support</a><a class="lang" href="/ar/tonight.html" data-lang="ar" lang="ar">العربية</a></nav></div>
+<main class="tn">
+  <h1>What’s in the sky tonight</h1>
+  <p class="lead">Pick your city and Samaa works out what you can see from there: planets, the Moon, meteor showers and eclipses — with the best time to look.</p>
+  <div class="tn-search">
+    <input id="tn-q" type="search" autocomplete="off" placeholder="Search a city" aria-label="Search a city">
+    <button id="tn-here" class="tn-btn" type="button">📍 Use my location</button>
+    <ul id="tn-list" hidden></ul>
+  </div>
+  <div class="tn-chips"><button type="button" data-city="Cairo">Cairo</button><button type="button" data-city="Alexandria">Alexandria</button><button type="button" data-city="Riyadh">Riyadh</button><button type="button" data-city="Dubai">Dubai</button><button type="button" data-city="London">London</button><button type="button" data-city="New York">New York</button><button type="button" data-city="Manila">Manila</button><button type="button" data-city="Mumbai">Mumbai</button></div>
+  <p id="tn-msg" role="status"></p>
+  <div id="tn-out" hidden>
+    <section class="tn-card" id="tn-night"></section>
+    <section class="tn-card" id="tn-events"></section>
+  </div>
+  <div class="tn-cta"><a href="/beta.html">See it live in Samaa</a><p>Samaa shows all of this on a live sky chart on iPhone, iPad and Mac.</p><p>Your location stays on your device. A city you type is looked up with Open-Meteo.</p></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="/cities.js?v=1"></script>
+<script src="/tonight.js?v=1"></script>
+<script src="/sky.js?v=13"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79937e3e9e3047f7a04c4e69fecf8b1e"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>

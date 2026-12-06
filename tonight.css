@@ -1,0 +1,45 @@
+/* Samaa — Tonight page */
+.tn{max-width:760px;margin:0 auto;padding:96px 18px 64px;color:#e8eefc}
+.tn h1{font-size:clamp(32px,5vw,46px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+.tn .lead{color:#a9b6d3;margin:0 0 22px;font-size:17px}
+.tn-search{position:relative;display:flex;gap:10px;flex-wrap:wrap}
+.tn-search input{flex:1 1 240px;min-width:0;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(8,16,34,.78);color:#fff;font:inherit;font-size:16px;padding:0 14px}
+.tn-search input:focus{outline:2px solid #e9c46a;outline-offset:1px}
+.tn-btn{height:48px;border-radius:12px;border:1px solid rgba(233,196,106,.55);background:rgba(233,196,106,.12);color:#f3d58a;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}
+.tn-btn:hover{background:rgba(233,196,106,.22)}
+#tn-list{position:absolute;inset-inline:0;top:54px;z-index:5;list-style:none;margin:0;padding:6px;border-radius:12px;background:#0c1730;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+#tn-list button{display:block;width:100%;text-align:start;background:none;border:0;color:#e8eefc;font:inherit;padding:10px 12px;border-radius:8px;cursor:pointer}
+#tn-list button:hover,#tn-list button:focus{background:rgba(255,255,255,.08)}
+.tn-none{padding:10px 12px;color:#a9b6d3}
+.tn-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.tn-chips button{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cdd7ee;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.tn-chips button:hover{border-color:#e9c46a;color:#fff}
+#tn-msg{min-height:22px;color:#f3d58a;font-size:14px;margin:8px 0 0}
+.tn-card{background:rgba(9,18,38,.82);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:22px clamp(16px,3vw,26px);margin-top:18px;backdrop-filter:blur(6px)}
+.tn-card h2{font-size:24px;margin:0 0 2px}
+.tn-card h3{font-size:16px;margin:20px 0 8px;color:#f3d58a}
+.tn-place{color:#a9b6d3;margin:0 0 14px}
+.tn-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tn-facts div{background:rgba(255,255,255,.04);border-radius:12px;padding:10px 12px}
+.tn-facts span{display:block;color:#a9b6d3;font-size:13px}
+.tn-facts b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tn-moon{display:flex;gap:12px;align-items:center;margin-top:14px}
+.tn-moon svg,.tn-ev svg{width:26px;height:26px;flex:none}
+.tn-moon span{display:block;color:#a9b6d3;font-size:14px}
+.tn-pl{list-style:none;margin:0;padding:0}
+.tn-pl li{display:grid;grid-template-columns:14px auto 1fr;gap:4px 10px;align-items:baseline;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
+.tn-pl i{width:10px;height:10px;border-radius:50%;background:#ddd;align-self:center}
+.tn-pl span{color:#a9b6d3;font-size:14px}
+.pl-Mercury{background:#b8b2a8!important}.pl-Venus{background:#f5e6b8!important}.pl-Mars{background:#e0714a!important}.pl-Jupiter{background:#e8c99a!important}.pl-Saturn{background:#e6d38c!important}
+.tn-ev{list-style:none;margin:10px 0 0;padding:0}
+.tn-ev li{display:flex;gap:12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.07)}
+.tn-ev li>div{flex:1}
+.tn-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.tn-h em{font-style:normal;color:#e9b44c;font-weight:600;font-size:14px;white-space:nowrap}
+.tn-ev time{display:block;color:#a9b6d3;font-size:14px}
+.tn-ev p{margin:4px 0 0;font-size:15px}
+.tn-note{color:#a9b6d3;font-size:14px;margin:12px 0 0}
+.tn-cta{text-align:center;margin-top:28px}
+.tn-cta a{display:inline-block;background:#e9c46a;color:#0b1630;font-weight:700;border-radius:12px;padding:13px 22px;text-decoration:none}
+.tn-cta p{color:#a9b6d3;font-size:14px}
+@media(max-width:560px){.tn-facts{grid-template-columns:1fr 1fr 1fr}.tn-facts b{font-size:17px}.tn-pl li{grid-template-columns:14px 1fr}.tn-pl span{grid-column:2}}
