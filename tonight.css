@@ -6,8 +6,13 @@
 .tn-search{position:relative;display:flex;gap:10px;flex-wrap:wrap}
 .tn-search input{flex:1 1 240px;min-width:0;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(8,16,34,.78);color:#fff;font:inherit;font-size:16px;padding:0 14px}
 .tn-search input:focus{outline:2px solid #e9c46a;outline-offset:1px}
-.tn-btn{height:48px;border-radius:12px;border:1px solid rgba(233,196,106,.55);background:rgba(233,196,106,.12);color:#f3d58a;font:inherit;font-weight:600;padding:0 16px;cursor:pointer}
-.tn-btn:hover{background:rgba(233,196,106,.22)}
+.tn-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;border-radius:999px;border:0;background:linear-gradient(135deg,#f6dc97,#d9a441);color:#1a1405;font:inherit;font-weight:700;padding:0 22px;cursor:pointer;box-shadow:0 6px 20px rgba(233,180,76,.30),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s,box-shadow .15s}
+.tn-btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(233,180,76,.40),inset 0 1px 0 rgba(255,255,255,.45)}
+.tn-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tn-btn svg{width:20px;height:20px;flex:none}
+.tn-btn .d{animation:tnp 1.8s ease-in-out infinite}
+@keyframes tnp{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.tn-btn .d{animation:none}.tn-btn{transition:none}}
 #tn-list{position:absolute;inset-inline:0;top:54px;z-index:5;list-style:none;margin:0;padding:6px;border-radius:12px;background:#0c1730;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(0,0,0,.45)}
 #tn-list button{display:block;width:100%;text-align:start;background:none;border:0;color:#e8eefc;font:inherit;padding:10px 12px;border-radius:8px;cursor:pointer}
 #tn-list button:hover,#tn-list button:focus{background:rgba(255,255,255,.08)}
