@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سماء الليلة — ماذا ترى من مدينتك | سما</title>
+<meta name="description" content="الشهب، والقمر قرب الكواكب، والقمر العملاق، والكسوف والخسوف — محسوبة لمدينتك أنت، مع أفضل وقت للرصد.">
+<meta name="theme-color" content="#040a15">
+<meta property="og:title" content="ماذا في السماء الليلة؟"><meta property="og:description" content="الشهب، والقمر قرب الكواكب، والقمر العملاق، والكسوف والخسوف — محسوبة لمدينتك أنت، مع أفضل وقت للرصد."><meta property="og:image" content="https://samaasky.com/img/og.jpg">
+<link rel="alternate" hreflang="en" href="https://samaasky.com/tonight.html"><link rel="alternate" hreflang="ar" href="https://samaasky.com/ar/tonight.html">
+<link rel="stylesheet" href="/style.css?v=19"><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/tonight.css?v=1"></head>
+<body>
+<div class="top solid keep"><a class="brand" href="/ar/"><img src="/logo.svg" alt="">سما</a><nav><a href="/ar/">الرئيسية</a><a href="/ar/support.html">الدعم</a><a class="lang" href="/tonight.html" data-lang="en" lang="en">English</a></nav></div>
+<main class="tn">
+  <h1>ماذا في السماء الليلة؟</h1>
+  <p class="lead">اختر مدينتك، وتحسب لك سما ما يمكنك رؤيته من هناك: الكواكب والقمر والشهب والكسوف — مع أفضل وقت للنظر.</p>
+  <div class="tn-search">
+    <input id="tn-q" type="search" autocomplete="off" placeholder="ابحث عن مدينة" aria-label="ابحث عن مدينة">
+    <button id="tn-here" class="tn-btn" type="button">📍 استخدم موقعي</button>
+    <ul id="tn-list" hidden></ul>
+  </div>
+  <div class="tn-chips"><button type="button" data-city="Cairo">القاهرة</button><button type="button" data-city="Alexandria">الإسكندرية</button><button type="button" data-city="Riyadh">الرياض</button><button type="button" data-city="Dubai">دبي</button><button type="button" data-city="London">لندن</button><button type="button" data-city="New York">نيويورك</button><button type="button" data-city="Manila">مانيلا</button><button type="button" data-city="Mumbai">مومباي</button></div>
+  <p id="tn-msg" role="status"></p>
+  <div id="tn-out" hidden>
+    <section class="tn-card" id="tn-night"></section>
+    <section class="tn-card" id="tn-events"></section>
+  </div>
+  <div class="tn-cta"><a href="/ar/beta.html">شاهدها حيّة في سما</a><p>تعرض سما كل هذا على خريطة سماء حيّة على آيفون وآيباد وماك.</p><p>موقعك يبقى على جهازك. اسم المدينة الذي تكتبه يُبحث عنه عبر Open-Meteo.</p></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script src="/cities.js?v=1"></script>
+<script src="/tonight.js?v=1"></script>
+<script src="/sky.js?v=13"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "79937e3e9e3047f7a04c4e69fecf8b1e"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
