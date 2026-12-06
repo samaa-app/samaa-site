@@ -15,7 +15,7 @@ const T = AR ? {
   moonrise: 'يشرق', moonset: 'يغرب', planets: 'الكواكب الظاهرة الليلة', noPlanets: 'لا كواكب لامعة فوق الأفق في الليل.',
   best: (t, alt, dir) => `أفضل وقت ${t} — على ارتفاع ${alt}° جهة ${dir}`, mag: 'القدر',
   today: 'اليوم', tomorrow: 'غدًا', inDays: n => n === 2 ? 'بعد يومين' : n <= 10 ? `بعد ${n} أيام` : `بعد ${n} يومًا`,
-  shower: n => `ذروة شهب ${n}`, showerP: (r, t) => `حتى ≈${r} شهابًا في الساعة من مكانك، وأفضل وقت ${t}. ابتعد عن أضواء المدينة.`,
+  shower: n => `ذروة شهب ${n}`, showerP: (r, t) => `حتى ≈${r} ${r <= 10 ? 'شهب' : 'شهابًا'} في الساعة من مكانك، وأفضل وقت ${t}. ابتعد عن أضواء المدينة.`,
   moonBright: ' ضوء القمر سيكون قويًا تلك الليلة.',
   super: 'القمر العملاق', superP: km => `بدر قريب من الأرض (${km} ألف كم) — أكبر وألمع قليلًا من المعتاد.`,
   full: 'البدر', fullP: 'القمر بدر كامل.',
@@ -74,6 +74,7 @@ const dir = az => T.dirs[Math.round(az / 45) % 8];
 const altOf = (body, d) => { const e = A.Equator(body, d, ob, true, true); return A.Horizon(d, ob, e.ra, e.dec, 'normal'); };
 const altRaDec = (d, raDeg, dec) => A.Horizon(d, ob, raDeg / 15, dec, 'normal').altitude;
 const sunAlt = d => altOf('Sun', d).altitude;
+const topoSep = (a, b) => { const r = Math.PI / 180; return Math.acos(Math.min(1, Math.sin(a.altitude * r) * Math.sin(b.altitude * r) + Math.cos(a.altitude * r) * Math.cos(b.altitude * r) * Math.cos((a.azimuth - b.azimuth) * r))) / r; };
 const t2d = t => t ? t.date : null;
 // the night that starts after `from` with the Sun below `deg`
 function nightAfter(from, deg) {
@@ -107,9 +108,9 @@ function showerEvents(now, until) {
   for (const [en, ar, lon, zhr, ra, dec] of SHOWERS) {
     const pk = t2d(A.SearchSunLongitude(lon, now, 370));
     if (!pk || pk > until) continue;
-    const n = nightAfter(new Date(+pk - 16 * H), -12);
-    let best = null;
-    for (const d of samples(n, 10 * 60e3)) { const a = altRaDec(d, ra, dec); if (!best || a > best.alt) best = { d, alt: a }; }
+    let best = null;  // the dark hour that best mixes a high radiant with nearness to the peak
+    for (const n of [nightAfter(new Date(+pk - 30 * H), -12), nightAfter(new Date(+pk - 6 * H), -12)])
+      for (const d of samples(n, 10 * 60e3)) { const a = altRaDec(d, ra, dec), s = Math.sin(Math.max(a, 0) * Math.PI / 180) * Math.exp(-(((d - pk) / (12 * H)) ** 2)); if (!best || s > best.s) best = { d, alt: a, s }; }
     if (!best || best.alt < 10) continue;
     const rate = Math.round(zhr * Math.sin(best.alt * Math.PI / 180));
     const moonUp = altOf('Moon', best.d).altitude > 5 && A.Illumination('Moon', best.d).phase_fraction > 0.5;
@@ -140,10 +141,10 @@ function conjunctions(now, until) {
         const tm0 = new Date(t - 2 * H), n = nightAfter(new Date(+tm0 - 14 * H), -6);
         let best = null;
         for (const d of samples(n, 15 * 60e3)) {
-          const m = altOf('Moon', d).altitude, q = altOf(p, d).altitude, lo = Math.min(m, q);
-          if (lo > 5 && (!best || lo > best.lo)) best = { d, lo };
+          const m = altOf('Moon', d), q = altOf(p, d);
+          if (Math.min(m.altitude, q.altitude) > 5) { const s = topoSep(m, q); if (!best || s < best.s) best = { d, s }; }
         }
-        if (best) out.push({ d: best.d, ic: 'pair', t: T.near(T.P[p]), p: T.nearP(sep(best.d).toFixed(1), tm(best.d)) });
+        if (best && best.s < 5) out.push({ d: best.d, ic: 'pair', t: T.near(T.P[p]), p: T.nearP(best.s.toFixed(1), tm(best.d)) });
       }
       prev = cur; cur = next;
     }
