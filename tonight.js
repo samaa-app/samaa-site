@@ -267,7 +267,9 @@ document.addEventListener('click', e => { if (!e.target.closest('.tn-search')) $
   const h = decodeURIComponent(location.hash.slice(1));
   const c = h && window.SAMAA_CITIES.find(c => fromCity(c).id === h);
   let saved = null; try { saved = JSON.parse(localStorage.getItem('samaa.place')); } catch (e) {}
-  if (c) setPlace(fromCity(c), false);
+  const pre = window.SAMAA_PRESET && window.SAMAA_CITIES.find(c => c[0] === window.SAMAA_PRESET);
+  if (pre) setPlace(fromCity(pre), false);
+  else if (c) setPlace(fromCity(c), false);
   else if (saved && saved.tz) setPlace(saved, false);
   else setPlace(fromCity(window.SAMAA_CITIES.find(c => c[0] === 'London')), false);
 }
