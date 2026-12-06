@@ -48,4 +48,20 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://samaasky.com/ar/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://samaasky.com/privacy.html"/>
   </url>
+  <url>
+    <loc>https://samaasky.com/tonight.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://samaasky.com/tonight.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://samaasky.com/ar/tonight.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://samaasky.com/tonight.html"/>
+  </url>
+  <url>
+    <loc>https://samaasky.com/ar/tonight.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://samaasky.com/tonight.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://samaasky.com/ar/tonight.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://samaasky.com/tonight.html"/>
+  </url>
 </urlset>
