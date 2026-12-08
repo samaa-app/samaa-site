@@ -30,7 +30,7 @@ img{max-width:100%;display:block}
 .top nav{display:flex;gap:4px;flex-wrap:wrap}
 .top nav a{color:var(--mut);font-size:14px;padding:6px 12px;border-radius:999px;transition:color .2s,background .2s}
 .top nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-@media (max-width:720px){.top nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0;flex:1 1 auto}.top nav::-webkit-scrollbar{display:none}.top nav a{font-size:13px;padding:6px 9px;white-space:nowrap;flex:0 0 auto}}
+@media (max-width:720px){.top .brand{flex:0 0 auto}.top nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0;flex:1 1 auto}.top nav::-webkit-scrollbar{display:none}.top nav a{font-size:13px;padding:6px 9px;white-space:nowrap;flex:0 0 auto}}
 
 /* hero */
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 20px 40px;position:relative}
