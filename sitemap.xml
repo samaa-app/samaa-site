@@ -80,4 +80,20 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://samaasky.com/ar/try/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://samaasky.com/try/"/>
   </url>
+  <url>
+    <loc>https://samaasky.com/nasa-pixel.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://samaasky.com/nasa-pixel.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://samaasky.com/ar/nasa-pixel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://samaasky.com/nasa-pixel.html"/>
+  </url>
+  <url>
+    <loc>https://samaasky.com/ar/nasa-pixel.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://samaasky.com/nasa-pixel.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://samaasky.com/ar/nasa-pixel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://samaasky.com/nasa-pixel.html"/>
+  </url>
 </urlset>
